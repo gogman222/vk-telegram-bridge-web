@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,36 +10,36 @@
 <body>
   <h2>VK Telegram Bridge</h2>
   <p>Подключение VK к Telegram</p>
-  <button id="check">Проверить VK</button>
+
+  <button id="connect">Подключить музыку VK</button>
   <p id="status">Ожидание подключения</p>
 
   <script>
     const status = document.getElementById("status");
-    const button = document.getElementById("check");
-
-    function wait(promise) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Нет ответа от VK")), 8000)
-        )
-      ]);
-    }
+    const button = document.getElementById("connect");
 
     button.addEventListener("click", async () => {
       button.disabled = true;
-      status.textContent = "Подключаемся к VK...";
+      status.textContent = "Подключаем VK...";
 
       try {
-        await wait(vkBridge.send("VKWebAppInit"));
-        status.textContent = "Запрашиваем данные пользователя...";
+        await vkBridge.send("VKWebAppInit");
 
-        const user = await wait(vkBridge.send("VKWebAppGetUserInfo"));
+        status.textContent = "Запрашиваем разрешение audio...";
 
-        status.textContent = "VK подключен! Привет, " + user.first_name;
+        const result = await vkBridge.send("VKWebAppGetAuthToken", {
+          app_id: 54971591,
+          scope: "audio"
+        });
+
+        status.textContent =
+          "VK ответил. Выданные права: " +
+          (result.scope || "не указаны");
+
       } catch (error) {
         status.textContent =
-          "VK не ответил. Откройте приложение через VK.";
+          "VK отказал или не поддерживает запрос: " +
+          (error.message || "неизвестная ошибка");
       } finally {
         button.disabled = false;
       }

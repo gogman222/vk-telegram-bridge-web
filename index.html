@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,6 +10,7 @@
 <body>
   <h2>VK Telegram Bridge</h2>
   <p>Подключение VK к Telegram</p>
+
   <button id="connect">Подключить музыку VK</button>
   <p id="status">Запуск приложения...</p>
 
@@ -16,15 +18,17 @@
     const status = document.getElementById("status");
     const button = document.getElementById("connect");
 
-    // Инициализация сразу при загрузке страницы
+    // Инициализация VK Bridge при загрузке
     vkBridge.send("VKWebAppInit")
       .then(() => {
         status.textContent = "Приложение VK запущено";
       })
       .catch(error => {
-        status.textContent = "Ошибка запуска: " + error.message;
+        status.textContent =
+          "Ошибка запуска: " + (error.message || "неизвестная ошибка");
       });
 
+    // Запрос разрешения VK
     button.addEventListener("click", async () => {
       button.disabled = true;
       status.textContent = "Запрашиваем разрешение VK...";

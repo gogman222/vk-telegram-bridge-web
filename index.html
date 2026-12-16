@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VK Telegram Bridge</title>
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 30px 20px;
+      background: #1e293b;
+      border-radius: 18px;
+    }
+    button {
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 10px;
+      background: #2787f5;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 20px;
+      overflow-wrap: anywhere;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>VK Telegram Bridge</h1>
+    <p>Подключение VK к Telegram</p>
+    <button id="connect">Проверить VK</button>
+    <div id="status">Ожидание подключения</div>
+  </div>
+
+  <script>
+    const status = document.getElementById("status");
+
+    document.getElementById("connect").onclick = async () => {
+      status.textContent = "Проверяем VK...";
+
+      try {
+        const supported = await vkBridge.send("VKWebAppGetUserInfo");
+        status.textContent =
+          "VK Bridge работает. Пользователь: " +
+          (supported.first_name || "не определён");
+      } catch (error) {
+        status.textContent =
+          "Откройте страницу внутри VK. Проверка: " +
+          (error.message || "не выполнена");
+      }
+    };
+  </script>
+</body>
+</html>

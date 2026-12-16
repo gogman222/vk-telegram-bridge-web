@@ -18,17 +18,15 @@
     const status = document.getElementById("status");
     const button = document.getElementById("connect");
 
-    // Инициализация VK Bridge при загрузке
     vkBridge.send("VKWebAppInit")
       .then(() => {
         status.textContent = "Приложение VK запущено";
       })
       .catch(error => {
         status.textContent =
-          "Ошибка запуска: " + (error.message || "неизвестная ошибка");
+          "Ошибка запуска: " + JSON.stringify(error);
       });
 
-    // Запрос разрешения VK
     button.addEventListener("click", async () => {
       button.disabled = true;
       status.textContent = "Запрашиваем разрешение VK...";
@@ -40,11 +38,11 @@
         });
 
         status.textContent =
-          "VK ответил. Выданные права: " +
-          (result.scope || "не указаны");
+          "VK ответил. Права: " + JSON.stringify(result);
+
       } catch (error) {
         status.textContent =
-          "Ошибка: " + (error.message || "неизвестная ошибка");
+          "Ошибка VK: " + JSON.stringify(error);
       } finally {
         button.disabled = false;
       }
